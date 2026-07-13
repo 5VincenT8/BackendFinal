@@ -60,7 +60,7 @@ public class AuthController {
 
             ResponseCookie cookie = ResponseCookie.from("authToken", token)
                     .httpOnly(true)
-                    .secure(false) // Asegúrate de tener HTTPS o configurar 'secure(false)' en desarrollo local
+                    .secure(true) // Asegúrate de tener HTTPS o configurar 'secure(false)' en desarrollo local
                     .path("/")
                     .maxAge(14400) // 4 hora
                     .sameSite("None") //sameSite("Strict") esto es
