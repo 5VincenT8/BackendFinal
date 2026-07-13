@@ -63,7 +63,7 @@ public class AuthController {
                     .secure(false) // Asegúrate de tener HTTPS o configurar 'secure(false)' en desarrollo local
                     .path("/")
                     .maxAge(14400) // 4 hora
-                    .sameSite("Strict")
+                    .sameSite("None") //sameSite("Strict") esto es
                     .build();
 
             // 5. Enviar la cookie en la respuesta y devolver el rol (ya no hace falta el token en el body)

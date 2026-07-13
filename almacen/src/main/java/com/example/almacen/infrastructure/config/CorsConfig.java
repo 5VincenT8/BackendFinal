@@ -19,7 +19,7 @@ public class CorsConfig {
         config.setAllowedOrigins(Arrays.asList("https://fontend-final-tau.vercel.app"));
 
         // 2. Permitir métodos estándar
-        config.setAllowedMethods(Arrays.asList("*"));
+        config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
         // 3. Permitir las cabeceras necesarias
         config.setAllowedHeaders(Arrays.asList("Content-Type", "Authorization"));
