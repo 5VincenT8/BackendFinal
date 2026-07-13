@@ -42,7 +42,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
 
 
-        if (request.getServletPath().contains("/api/v1/auth/login")) {
+        if (request.getServletPath().contains("/api/v1/almacen/auth/login")) {
             filterChain.doFilter(request, response);
             return;
         }
