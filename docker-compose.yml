@@ -1,0 +1,53 @@
+services:
+  postgres-almacen:
+    image: postgres:17
+    container_name: postgres-almacen
+    restart: unless-stopped #
+    environment:
+      TZ: America/Lima
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_DB: almacen_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_almacen:/var/lib/postgresql
+    networks:
+      - ms-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d almacen_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+  # ── Application Services ─────────────────────────────────────
+
+  almacen:
+    build:
+      context: ./almacen
+    container_name: almacen
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: America/Lima
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      NUBEFACT_URL: ${NUBEFACT_URL}
+      NUBEFACT_TOKEN: ${NUBEFACT_TOKEN}
+    depends_on:
+      postgres-almacen:
+        condition: service_healthy
+    networks:
+      - ms-network
+
+
+volumes:
+  pgdata_almacen:
+
+networks:
+  ms-network:
+    driver: bridge
